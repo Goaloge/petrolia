@@ -1,0 +1,124 @@
+## Getting started
+It is 1980 and you found an oil company. Aim: highest value after 84 days.
+
+One real day is one game week. The day changes at 4 a.m.
+You have 12 actions a day. Looking around is free.
+You start with $200,000 in cash and $80,000 of bank debt.
+
+The way to your first oil:
+ 1. Land: have a parcel surveyed and buy it
+ 2. Buy: order material
+ 3. Land: start drilling on your parcel
+ 4. Wait: drilling happens overnight
+ 5. On a strike, cement the well and set a pump
+ 6. Sell the oil before the tank overflows
+
+Office keys: 1-9 and 0 for the areas, T telex, H help, Q quit
+## Land and surveys
+Pick parcels by letter and number (C4), sea blocks with S1 to S8.
+
+Air survey  $2,000   1 action    right about 2 times in 3
+Seismic     $9,000   2 actions   right almost 9 times in 10
+
+Only seismic also estimates the depth (within about 100 to 200 m).
+You can replace an air survey with seismic later.
+
+Buying costs the concession price and 1 action.
+Oil fields often stretch over several neighbouring parcels.
+Every parcel can be drilled only once.
+## Material and drilling
+Starting a well: $3,000 and 1 action. You own one rig.
+
+Per 100 metres at normal speed:
+ 1 drill pipe (comes back afterwards, about 9 in 10)
+ 1 casing and 1 mud (used up)
+A bit lasts 800 m at normal, 1,300 m gentle, under 500 m hard.
+
+Speed      Metres a night    Risk of trouble a night
+ gentle          150              low (3%)
+ normal          250              medium (8%)
+ hard            400              high (20%), more mud
+
+Shopping list to 1,600 m: 16 pipe, 16 casing, 16 mud, 2 bits
+(hard: 24 mud, 4 bits). If anything is missing, the rig stands still.
+Delivery overnight, or express at once for 50% more.
+## Trouble and strikes
+Gas, a broken bit or stuck pipe stop the drilling.
+
+Secure     $6,000, 2 actions (plus 3 mud for gas). Safe.
+Push on    1 action. 3 times in 10 the hole is lost:
+           a blowout with $40,000 damage for gas, else $15,000.
+
+You may abandon at any time; the pipe comes back.
+A dry well ends at 2,600 m at the latest.
+
+On a strike you need 4 cement and 1 pump (8 and 2 at sea).
+The well then produces from the next night on.
+## Production, tank and sales
+A well produces about 1.2% of its remaining reserve each week.
+Pumps fail now and then: 1 spare part and 1 action to repair.
+
+Tank    2,000 barrels at the start
+        8,000   $25,000    1 week to build
+       30,000   $90,000    2 weeks
+      120,000  $300,000    5 weeks
+Whatever does not fit in the tank is lost.
+
+Freight per barrel: truck $3.00, rail $1.20, pipeline $0.20.
+Rail link $20,000, pipeline $150,000 and 3 weeks to build.
+The oil price moves between $18 and $55. Big sales push it down.
+## Bank and bankruptcy
+Credit limit $200,000, plus $30,000 per well. Interest 0.8% a week.
+Borrowing and repaying cost no action.
+
+Fixed costs a week: $900 crew, $250 per land well,
+$2,500 per platform, plus wages and interest.
+
+If you run out of cash the bank covers it and adds 10%.
+If debt exceeds the limit by 25% you are bankrupt:
+you lose everything and restart with $60,000 and $60,000 of debt.
+
+Company value: cash minus debt, plus oil, wells, concessions,
+tanks, material and installations (some only in part).
+## Company: stages, staff, contracts
+Stage 2 from your first well: staff, contracts, rail.
+Stage 3 from two wells or $700,000 value: pipeline, futures,
+politics, sabotage and sea blocks. A stage is never lost.
+
+Staff (one person per trade, signing fee and weekly wage):
+ Geology    surveys are right more often
+ Driller    less trouble, bits last longer
+ Trading    4% more on spot sales
+ Law        half penalties, often sends inspectors away
+ Security   makes sabotage harder and catches culprits more often
+Poaching costs double the fee. Unpaid staff quit.
+
+Contracts: up to three, above the spot price. Deliver from the tank,
+in parts if you like. Miss the date and pay up to 25% of the value.
+## Futures, politics, sabotage
+Futures: bet on a rising or falling price, 1,000 to 20,000 barrels.
+20% margin, settled after 5 weeks. You never lose more than that.
+
+Donation: $30,000, 2 actions, 1 point of influence (3 at most).
+Inspectors: 1 influence, 2 actions. The rival's pumps stand still.
+
+Sabotage (3 actions):
+ Jam the rig          $15,000
+ Drain the tank 30%   $25,000
+ Blow up a pipeline   $30,000
+If caught: $60,000 fine, influence gone, headlines.
+New firms are safe for 10 weeks. One attack per victim a day.
+## Sea, events and end of season
+Sea blocks: costly concession, $150,000 for the platform, more risk,
+but much larger fields. Gales stop production.
+
+Events: crises (price up), gluts (price down), gales and strikes.
+The Drilling Courier (key 9) reports what matters.
+
+Four computer companies play too and will snatch parcels from you.
+
+After 84 days the final table stands for a day. Then a new season
+begins with a new map.
+
+Tip for beginners: survey first, then buy. Do not put all your money
+into one well: even good surveys can be wrong.

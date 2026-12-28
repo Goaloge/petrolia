@@ -1,0 +1,124 @@
+## Der Start
+Du gründest 1980 eine Ölfirma. Ziel: nach 84 Tagen der höchste Firmenwert.
+
+Ein echter Tag ist eine Spielwoche. Der Wechsel ist um 4 Uhr.
+Du hast 12 Aktionen am Tag. Nachschauen kostet nichts.
+Startkapital $200.000, Schulden bei der Bank $80.000.
+
+Der Weg zum ersten Öl:
+ 1. Gelände: Parzelle untersuchen lassen und kaufen
+ 2. Einkauf: Material bestellen
+ 3. Gelände: auf der Parzelle die Bohrung starten
+ 4. Warten: gebohrt wird über Nacht
+ 5. Bei Fund verrohren und Pumpe setzen
+ 6. Öl verkaufen, bevor der Tank überläuft
+
+Tasten im Büro: 1-9 und 0 für die Bereiche, T Telex, H Hilfe, Q Ende
+## Gelände und Gutachten
+Parzellen wählst du mit Buchstabe und Zahl (C4), Seeblöcke mit S1 bis S8.
+
+Luftbild   $2.000   1 Aktion    liegt etwa in 2 von 3 Fällen richtig
+Seismik    $9.000   2 Aktionen  liegt fast in 9 von 10 Fällen richtig
+
+Nur die Seismik schätzt auch die Tiefe (auf etwa 100 bis 200 m genau).
+Ein Luftbild kannst du später durch eine Seismik ersetzen.
+
+Kaufen kostet den Konzessionspreis und 1 Aktion.
+Lagerstätten reichen oft über mehrere Nachbarparzellen.
+Jede Parzelle kann nur einmal gebohrt werden.
+## Material und Bohren
+Bohrbeginn: $3.000 und 1 Aktion. Du hast einen Turm.
+
+Je 100 Meter bei Tempo normal:
+ 1 Gestänge (kommt nach der Bohrung zurück, etwa 9 von 10)
+ 1 Futterrohr und 1 Spülung (verbraucht)
+Ein Meißel hält normal 800 m, schonend 1.300 m, scharf unter 500 m.
+
+Tempo        Meter je Nacht   Pannenrisiko je Nacht
+ schonend          150               gering (3 %)
+ normal            250               mittel (8 %)
+ scharf            400               hoch (20 %), mehr Spülung
+
+Einkaufsliste bis 1.600 m: 16 Gestänge, 16 Rohre, 16 Spülung, 2 Meißel
+(scharf: 24 Spülung, 4 Meißel). Fehlt etwas, steht der Turm.
+Lieferung über Nacht, als Eilsendung sofort für 50 % Aufpreis.
+## Pannen und Fund
+Bei Gas, Meißelbruch oder klemmendem Gestänge steht die Bohrung.
+
+Sichern      $6.000, 2 Aktionen (bei Gas auch 3 Spülung). Sicher.
+Weiterbohren 1 Aktion. In 3 von 10 Fällen ist das Bohrloch verloren:
+             bei Gas Blowout mit $40.000 Schaden, sonst $15.000.
+
+Aufgeben geht jederzeit, das Gestänge kommt zurück.
+Spätestens bei 2.600 m ist eine leere Bohrung zu Ende.
+
+Bei einem Fund brauchst du 4 Zement und 1 Pumpe (auf See 8 und 2).
+Dann fördert die Quelle ab der nächsten Nacht.
+## Fördern, Tank und Verkauf
+Eine Quelle fördert je Woche etwa 1,2 % ihres Restvorrats.
+Pumpen fallen ab und zu aus: 1 Ersatzteil und 1 Aktion zum Reparieren.
+
+Tank    2.000 Barrel zu Beginn
+        8.000   $25.000    1 Woche Bauzeit
+       30.000   $90.000    2 Wochen
+      120.000  $300.000    5 Wochen
+Was nicht in den Tank passt, ist verloren.
+
+Fracht je Barrel: Lastwagen $3,00, Bahn $1,20, Pipeline $0,20.
+Bahnanschluss $20.000, Pipeline $150.000 und 3 Wochen Bau.
+Der Ölpreis schwankt zwischen $18 und $55. Große Verkäufe drücken ihn.
+## Bank und Pleite
+Kreditrahmen $200.000, je Quelle $30.000 mehr. Zinsen 0,8 % je Woche.
+Leihen und Zurückzahlen kosten keine Aktion.
+
+Fixkosten je Woche: $900 Mannschaft, $250 je Quelle an Land,
+$2.500 je Plattform, dazu Löhne und Zinsen.
+
+Ist das Konto leer, schießt die Bank zu und schlägt 10 % auf.
+Liegen die Schulden 25 % über dem Rahmen, bist du pleite:
+Du verlierst alles und fängst mit $60.000 und $60.000 Schulden neu an.
+
+Firmenwert: Geld minus Schulden, dazu Öl, Quellen, Konzessionen,
+Tanks, Material und Anlagen (teils nur anteilig).
+## Firma: Stufen, Personal, Verträge
+Stufe 2 ab der ersten Quelle: Personal, Verträge, Bahn.
+Stufe 3 ab zwei Quellen oder $700.000 Firmenwert: Pipeline, Börse,
+Politik, Sabotage und Seeblöcke. Eine Stufe geht nie verloren.
+
+Personal (je Fach eine Person, Handgeld und Wochenlohn):
+ Geologie     Gutachten treffen öfter
+ Bohrmeister  weniger Pannen, Meißel halten länger
+ Handel       4 % mehr beim Verkauf zum Tagespreis
+ Recht        halbe Strafen, wehrt oft das Umweltamt ab
+ Sicherheit   erschwert Sabotage und erwischt Täter öfter
+Abwerben kostet doppeltes Handgeld. Ohne Lohn kündigen die Leute.
+
+Verträge: bis zu drei, Preis über dem Tagespreis. Liefern aus dem Tank,
+auch in Teilen. Wer die Frist reißt, zahlt bis zu 25 % des Werts.
+## Börse, Politik, Sabotage
+Börse: Wette auf steigenden oder fallenden Preis, 1.000 bis 20.000 bbl.
+20 % Sicherheit, Abrechnung nach 5 Wochen. Mehr verlierst du nie.
+
+Spende: $30.000, 2 Aktionen, 1 Punkt Einfluss (höchstens 3).
+Umweltamt: 1 Einfluss, 2 Aktionen. Die Pumpen des Gegners ruhen.
+
+Sabotage (3 Aktionen):
+ Turm lahmlegen      $15.000
+ Tank anzapfen 30 %  $25.000
+ Pipeline sprengen   $30.000
+Wirst du erwischt: $60.000 Strafe, Einfluss weg, Schlagzeile.
+Neue Firmen sind 10 Wochen geschützt. Je Opfer ein Anschlag am Tag.
+## See, Ereignisse und Saisonende
+Seeblöcke: teure Konzession, $150.000 für die Plattform, mehr Risiko,
+dafür deutlich größere Vorkommen. Orkane stoppen die Förderung.
+
+Ereignisse: Krisen (Preis hoch), Ölschwemme (Preis runter), Orkane und
+Streiks. Alles Wichtige steht im Bohrkurier (Taste 9).
+
+Vier Computer-Konzerne spielen mit und jagen dir Parzellen ab.
+
+Nach 84 Tagen steht die Siegertafel einen Tag lang. Danach beginnt eine
+neue Saison mit neuer Karte.
+
+Tipp für den Anfang: erst Seismik, dann kaufen. Nicht das ganze Geld in
+eine Bohrung stecken: Auch gute Gutachten irren sich.
