@@ -25,7 +25,7 @@ def _replace(error):
     return "".join(out), error.end
 
 
-codecs.register_error("baudland", _replace)
+codecs.register_error("petrolia", _replace)
 
 
 class Hangup(Exception):
@@ -70,7 +70,7 @@ class Terminal:
         return max(0, int((self.deadline - time.monotonic()) // 60))
 
     def write(self, text):
-        data = text.encode(self.charset, "baudland")
+        data = text.encode(self.charset, "petrolia")
         try:
             if self.sock:
                 self.sock.sendall(data.replace(b"\xff", b"\xff\xff"))

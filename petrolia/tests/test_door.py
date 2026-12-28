@@ -10,10 +10,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from baudland.door.dropfile import Caller
-from baudland.door.terminal import Hangup
 from petrolia import engine as e
+from petrolia.door.dropfile import Caller
 from petrolia.door.game import ROOT, Session, help_pages
+from petrolia.door.terminal import Hangup
 from petrolia.storage import Store
 
 

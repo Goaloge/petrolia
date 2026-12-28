@@ -3,12 +3,12 @@ import hashlib
 import time
 from pathlib import Path
 
-from baudland.door import i18n
-from baudland.door.screen import BLACK, BLUE, BROWN, CYAN, DGREY, GREEN, GREY, LCYAN, LGREEN, LRED, MAGENTA, RED, \
+from .screen import BLACK, BLUE, BROWN, CYAN, DGREY, GREEN, GREY, LCYAN, LGREEN, LRED, MAGENTA, RED, \
     WHITE, YELLOW, at, clean, fit
 
 from .. import engine as e
 from .firm import FirmScreens
+from .i18n import Texts
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "art" / "spiel"
@@ -24,11 +24,6 @@ def help_pages(lang):
         elif pages:
             pages[-1][1].append(line)
     return pages
-
-
-class Texts(i18n.Texts):
-    def __init__(self, lang="de"):
-        self.all, self.lang = i18n.load(ROOT / "lang"), lang
 
 
 class Session(FirmScreens):

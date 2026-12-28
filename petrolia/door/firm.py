@@ -1,5 +1,5 @@
 """Bildschirme fuer Firma (Personal, Vertraege, Transport), Intrige (Boerse, Politik, Sabotage) und Zeitung."""
-from baudland.door.screen import BLACK, GREY, LCYAN, LGREEN, LRED, WHITE, YELLOW, clean
+from .screen import BLACK, GREY, LCYAN, LGREEN, LRED, WHITE, YELLOW, clean
 
 from .. import company as c
 from .. import engine as e

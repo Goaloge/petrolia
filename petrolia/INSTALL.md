@@ -12,7 +12,7 @@
 
 ## Herunterladen
 
-Das Zip (`petro030.zip`) oder das ganze Repository holen und zum Beispiel nach `/opt/petrolia` entpacken. Die Ordner `petrolia`, `baudland` (gemeinsame Door-Bausteine) und die Datei `petrolia_door.py` müssen zusammen bleiben.
+Das Zip (`petro031.zip`) oder das ganze Repository holen und zum Beispiel nach `/opt/petrolia` entpacken. Der Ordner `petrolia` und die Datei `petrolia_door.py` müssen zusammen bleiben.
 
 Kurzer Test ohne BBS:
 

@@ -30,9 +30,8 @@ def install(instance, key="P"):
     if other:
         raise SystemExit("Die Taste %s ist schon an %r vergeben." % (key, other[0].get("name")))
     target = instance / "doors" / "petrolia"
-    for part in ("baudland", "petrolia"):
+    for part in ("baudland", "petrolia"):           # "baudland" lag bis 0.3.0 daneben
         shutil.rmtree(target / part, ignore_errors=True)
-    shutil.copytree(SOURCE / "baudland", target / "baudland", ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copytree(SOURCE / "petrolia", target / "petrolia", ignore=shutil.ignore_patterns(
         "__pycache__", "tests", "*.py[co]", "*.png", "*.cells.json", "*.md", "sheets", "out",
         "proben.py", "gemaelde.py", "maler.py"))

@@ -20,9 +20,7 @@ DIZ = """\
 """
 SINGLE = ("LICENSE", "petrolia_door.py", "tools/install_petrolia.py")
 GUIDES = ("petrolia/INSTALL.md", "petrolia/INSTALL.en.md")       # im Zip ganz oben
-PATTERNS = ("petrolia/*.py", "petrolia/door/*.py", "petrolia/lang/*", "petrolia/art/spiel/*.ans",
-            "baudland/__init__.py", "baudland/door/__init__.py", "baudland/door/dropfile.py",      # nur die
-            "baudland/door/terminal.py", "baudland/door/screen.py", "baudland/door/i18n.py")        # Door-Bausteine
+PATTERNS = ("petrolia/*.py", "petrolia/door/*.py", "petrolia/lang/*", "petrolia/art/spiel/*.ans")
 
 
 def diz():

@@ -1,18 +1,13 @@
-"""Texte aus baudland/lang/<sprache>.json. Fehlt ein Text, gilt Englisch."""
+"""Texte aus petrolia/lang/<sprache>.json. Fehlt ein Text, gilt Englisch."""
 import json
 from pathlib import Path
 
 LANG_DIR = Path(__file__).resolve().parents[1] / "lang"
-LANGUAGES = ("de", "en")
-
-
-def load(directory=LANG_DIR):
-    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in Path(directory).glob("*.json")}
 
 
 class Texts:
     def __init__(self, lang="de"):
-        self.all = load()
+        self.all = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in LANG_DIR.glob("*.json")}
         self.lang = lang
 
     def __call__(self, key, /, **values):

@@ -12,7 +12,7 @@
 
 ## Download
 
-Get the zip (`petro030.zip`) or the whole repository and unpack it to, say, `/opt/petrolia`. Keep the folders `petrolia`, `baudland` (shared door code) and the file `petrolia_door.py` together.
+Get the zip (`petro031.zip`) or the whole repository and unpack it to, say, `/opt/petrolia`. Keep the folder `petrolia` and the file `petrolia_door.py` together.
 
 Quick test without a BBS:
 

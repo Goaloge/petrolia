@@ -4,11 +4,10 @@ import configparser
 import sys
 from pathlib import Path
 
-from baudland.door import dropfile
-from baudland.door.terminal import Hangup, Terminal
-
 from ..storage import Store
+from . import dropfile
 from .game import Session
+from .terminal import Hangup, Terminal
 
 ROOT = Path(__file__).resolve().parents[2]
 
