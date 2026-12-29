@@ -48,7 +48,7 @@ class Door(unittest.TestCase):
         now = [datetime.datetime(2026, 1, 1, 12)]
         with tempfile.TemporaryDirectory() as folder:
             store = Store(Path(folder) / "p.db", clock=lambda: now[0], seed=5)
-            self.play(store, "x\r" + "1c3\r3\r1\r4\r" + "q" + "31" + "5\rj\r" + "qq")
+            self.play(store, "x\r" + "11c3\r3\r1\r4\r" + "q" + "31" + "5\rj\r" + "qq")
             with store.turn() as world:
                 player = world["players"]["Tester"]
                 self.assertEqual(world["parcels"][18]["owner"], "Tester")
@@ -99,7 +99,7 @@ class Door(unittest.TestCase):
                 me["oil"] = 1500
             out = self.play(store, "x" + "7" + "1" + "1" + "q" + "2" + "1" + "4" + "q" + "3" + "12" + "q" + "q"
                             + "8" + "1" + "1" + "2000\r" + "q" + "2" + "1" + "2" + "1" + "q" + "3" + "12j\r" + "q"
-                            + "9x" + "tx" + "1" + "s1\r" + "1\r" + "q\r" + "q")
+                            + "9x" + "tx" + "1" + "2" + "s1\r" + "1\r" + "q\r" + "q" + "q")
             self.assertNotRegex(out, r"(news|error|menu|paper|staff|contract|future|sabotage|target)\.[a-z]+")
             with store.turn() as world:
                 me = world["players"]["Tester"]
@@ -107,6 +107,16 @@ class Door(unittest.TestCase):
                 self.assertEqual(len(me["contracts"]) , 1)
                 self.assertEqual((me["pipeline"] != "", me["rail"], len(me["futures"])), (True, True, 1))
                 self.assertEqual(world["parcels"][e.LAND]["owner"], "Tester")
+            store.close()
+
+    def test_every_country_map(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = Store(Path(folder) / "p.db", seed=5)
+            self.play(store, "x\r" + "q")
+            keys = "".join("%d%s\rq\r" % (n + 1, "s2" if n == 1 else "b2") for n in range(len(e.REGIONS)))
+            for lang in ("de", "en"):
+                out = self.play(store, "x" + "1" + keys + "q" + "q", lang)
+                self.assertNotRegex(out, r"(map|world|region|terrain)\.[a-z~.]+")
             store.close()
 
     def test_language_is_asked_and_remembered(self):

@@ -68,7 +68,10 @@ def turn(world, p, kind, wanted):
 
 
 def prospect(world, p):
-    free = [i for i, x in enumerate(world["parcels"][:e.LAND]) if not x["drilled"] and x["owner"] in (None, p["name"])]
+    open_land = [i for region in e.REGIONS if region[0] != "nordsee" and region[4] <= p["stage"]
+                 for i in range(region[2], region[2] + region[3])]
+    free = [i for i in open_land if not world["parcels"][i]["drilled"] and world["parcels"][i]["owner"] in (None, p["name"])
+            and world["parcels"][i]["price"] <= p["cash"] // 4]
     r = e.rng(world, "bot", p["name"])
     r.shuffle(free)
     for i in free[:3]:

@@ -34,7 +34,7 @@ def install(instance, key="P"):
         shutil.rmtree(target / part, ignore_errors=True)
     shutil.copytree(SOURCE / "petrolia", target / "petrolia", ignore=shutil.ignore_patterns(
         "__pycache__", "tests", "*.py[co]", "*.png", "*.cells.json", "*.md", "sheets", "out",
-        "proben.py", "gemaelde.py", "maler.py"))
+        "proben*.py", "gemaelde.py", "maler.py", "regionen.py", "welt"))
     launcher = target / "petrolia_door.py"
     launcher.write_text(LAUNCHER, encoding="utf-8")
     entry = {"key": key, "name": "Petrolia", "level": 10, "max_minutes": 30, "encoding": "utf8",

@@ -3,6 +3,7 @@ Ein Echttag ist eine Spielwoche. Alle Zahlen sind Startwerte."""
 import random
 
 from . import RULES_VERSION
+from .regions import REGIONS, TERRAIN, TOTAL, region_of, terrain_of
 
 COLS, ROWS = 8, 6
 LAND = COLS * ROWS
@@ -34,10 +35,16 @@ def rng(world, *what):
     return random.Random(":".join(str(x) for x in (world["seed"], world["day"]) + what))
 
 
+def is_sea(index):
+    return LAND <= index < LAND + SEA
+
+
 def parcel_name(index):
-    if index >= LAND:
+    if is_sea(index):
         return "S%d" % (index - LAND + 1)
-    return "%s%d" % ("ABCDEFGH"[index % COLS], index // COLS + 1)
+    region = region_of(index)
+    index -= region[2]
+    return region[1] + "%s%d" % ("ABCDEFGH"[index % COLS], index // COLS + 1)
 
 
 def sea_blocks(seed):
@@ -48,10 +55,30 @@ def sea_blocks(seed):
             for _ in range(SEA)]
 
 
+def land_parcels(seed, region):
+    """Parzellen eines neuen Landes: neun Lagerstaetten, Kern plus Nachbarn."""
+    key, factor, size_factor, deeper, grid = region[0], region[5], region[6], region[7], region[8]
+    r = random.Random("land:%d:%s" % (seed, key))
+    parcels = [{"price": int(r.randrange(4, 15) * factor) * 1000, "owner": None, "depth": 0, "reserve": 0,
+                "drilled": False} for _ in range(region[3])]
+    for _ in range(9):
+        x, y = r.randrange(COLS), r.randrange(ROWS)
+        depth, size = r.randrange(9, 21) * 100 + deeper, r.randrange(20, 90) * 1000 * size_factor
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0), (0, -1)):
+            if 0 <= x + dx < COLS and 0 <= y + dy < ROWS and ((dx, dy) == (0, 0) or r.random() < 0.45):
+                p = parcels[(y + dy) * COLS + x + dx]
+                p["depth"] = min(MAX_DEPTH - 100, depth + TERRAIN[grid[y + dy][x + dx]][2] + r.choice((-100, 0, 0, 100)))
+                p["reserve"] = int(size * (1.0 if (dx, dy) == (0, 0) else 0.55))
+    return parcels
+
+
 def upgrade(world):
     """Aeltere Spielstaende um die neuen Felder ergaenzen."""
     if len(world["parcels"]) == LAND:
         world["parcels"] += sea_blocks(world["seed"])
+    for region in REGIONS:
+        if len(world["parcels"]) == region[2]:
+            world["parcels"] += land_parcels(world["seed"], region)
     for key, value in (("staff", {}), ("offers", []), ("storm", 0)):
         world.setdefault(key, value)
     for p in world["players"].values():
@@ -124,8 +151,7 @@ def over(world):
 
 def buy_parcel(world, player, index):
     parcel = world["parcels"][index]
-    if index >= LAND:
-        company.need(world, player, 3)
+    company.need(world, player, region_of(index)[4])
     if parcel["owner"]:
         raise RuleError("taken")
     if player["actions"] < 1:
@@ -189,12 +215,15 @@ def start_drilling(world, player, index):
         raise RuleError("drilled")
     if player["actions"] < 1:
         raise RuleError("no_actions")
-    if index >= LAND:
-        company.need(world, player, 3)
-    pay(player, PLATFORM if index >= LAND else 3000)
+    company.need(world, player, region_of(index)[4])
+    pay(player, drill_cost(index))
     act(player, 1)
     player["rig"] = {"parcel": index, "depth": 0, "tempo": "normal", "wear": 0.0, "used": 0,
                      "trouble": None, "found": False}
+
+
+def drill_cost(index):
+    return PLATFORM if is_sea(index) else 3000 + TERRAIN[terrain_of(index)][0]
 
 
 def set_tempo(player, tempo):
@@ -256,7 +285,7 @@ def push_on(world, player):
 
 def completion(index):
     """(Zement, Pumpen), auf See doppelt."""
-    return (CEMENT_PER_WELL * 2, 2) if index >= LAND else (CEMENT_PER_WELL, 1)
+    return (CEMENT_PER_WELL * 2, 2) if is_sea(index) else (CEMENT_PER_WELL, 1)
 
 
 def complete(world, player):
@@ -287,8 +316,7 @@ def drill_night(world, player):
     meters, wear, mud, risk = TEMPO[rig["tempo"]]
     if company.role(world, player, "driller"):
         wear, risk = wear * 0.8, risk * 0.6
-    if rig["parcel"] >= LAND:
-        risk *= 1.3
+    risk *= TERRAIN[terrain_of(rig["parcel"])][1]
     r = rng(world, "drill", player["name"], rig["depth"])
     done = 0
     while done < meters:
@@ -341,8 +369,14 @@ def rate(well):
     return min(well["left"], max(100, int(well["left"] * 0.012)))
 
 
+def well_upkeep(index):
+    if is_sea(index):
+        return 2500
+    return WELL_UPKEEP + (750 if region_of(index)[0] == "sibirien" else 0)
+
+
 def upkeep(player):
-    return CREW + sum(2500 if w["parcel"] >= LAND else WELL_UPKEEP for w in player["wells"])
+    return CREW + sum(well_upkeep(w["parcel"]) for w in player["wells"])
 
 
 def upgrade_tank(world, player):
@@ -457,7 +491,7 @@ def next_day(world):
         for well in player["wells"]:
             if well["broken"] or not well["left"] or player["closed"] >= world["day"]:
                 continue
-            if well["parcel"] >= LAND and world["storm"] == world["day"]:
+            if is_sea(well["parcel"]) and world["storm"] == world["day"]:
                 note(player, "storm", parcel=parcel_name(well["parcel"]))
                 continue
             flow = rate(well)

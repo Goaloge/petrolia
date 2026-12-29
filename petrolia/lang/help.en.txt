@@ -27,21 +27,23 @@ Buying costs the concession price and 1 action.
 Oil fields often stretch over several neighbouring parcels.
 Every parcel can be drilled only once.
 ## Material and drilling
-Starting a well: $3,000 and 1 action. You own one rig.
+Land (key 1): pick a country on the world map, then a block by letter
+and number (C4), in the North Sea S1 to S8.
 
-Per 100 metres at normal speed:
- 1 drill pipe (comes back afterwards, about 9 in 10)
- 1 casing and 1 mud (used up)
-A bit lasts 800 m at normal, 1,300 m gentle, under 500 m hard.
+Texas from the start, Venezuela and Nigeria from stage 2,
+Arabia, Siberia and the North Sea from stage 3.
 
-Speed      Metres a night    Risk of trouble a night
- gentle          150              low (3%)
- normal          250              medium (8%)
- hard            400              high (20%), more mud
+Water nearby: cheaper to spud. Desert, jungle, tundra: dearer.
+Mountains: deeper and riskier. Swamp: many breakdowns.
+Siberia: high upkeep per well.
 
-Shopping list to 1,600 m: 16 pipe, 16 casing, 16 mud, 2 bits
-(hard: 24 mud, 4 bits). If anything is missing, the rig stands still.
-Delivery overnight, or express at once for 50% more.
+Air photo  $2,000   1 action    right about 2 times in 3
+Seismic    $9,000   2 actions   right almost 9 times in 10
+Only the seismic survey also estimates the depth.
+
+Buying costs the lease price and 1 action.
+Fields often stretch over several neighbouring blocks.
+Each block can be drilled only once.
 ## Trouble and strikes
 Gas, a broken bit or stuck pipe stop the drilling.
 

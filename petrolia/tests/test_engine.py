@@ -122,7 +122,27 @@ class Company(unittest.TestCase):
         for key in ("stage", "contracts", "pipeline", "joined"):
             del world["players"]["A"][key]
         e.next_day(e.upgrade(world))
-        self.assertEqual(len(world["parcels"]), e.LAND + e.SEA)
+        self.assertEqual(len(world["parcels"]), e.TOTAL)
+
+    def test_countries(self):
+        world = e.new_world(5)
+        old = [dict(p) for p in world["parcels"][:e.LAND]]
+        del world["parcels"][e.LAND + e.SEA:]               # Stand 0.3: nur Texas und Seebloecke
+        e.upgrade(world)
+        self.assertEqual((len(world["parcels"]), world["parcels"][:e.LAND]), (e.TOTAL, old))
+        for region in e.REGIONS:
+            block = world["parcels"][region[2]:region[2] + region[3]]
+            self.assertEqual(len(block), len(region[8]) * len(region[8][0]))
+            self.assertTrue(any(p["reserve"] for p in block), region[0])
+            self.assertTrue(all(p["depth"] < e.MAX_DEPTH for p in block if p["reserve"]))
+        player = e.new_player(world, "A")
+        arabia = next(r for r in e.REGIONS if r[0] == "arabien")
+        with self.assertRaises(e.RuleError):
+            e.buy_parcel(world, player, arabia[2])
+        player.update(stage=3, cash=10 ** 6)
+        e.buy_parcel(world, player, arabia[2])
+        self.assertEqual(e.parcel_name(arabia[2]), "AR A1")
+        self.assertEqual(e.drill_cost(arabia[2]), 6000)
 
 
 class Storage(unittest.TestCase):

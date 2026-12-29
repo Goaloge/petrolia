@@ -203,6 +203,7 @@ class Session(FirmScreens):
     # ------------------------------------------------ Gelaende
 
     def cell(self, index):
+        """Text und Farben der Marke einer Parzelle."""
         parcel, p = self.world["parcels"][index], self.player
         survey = p["surveys"].get(str(index))
         mark = "" if not survey else self.t("map.yes" if survey["oil"] else "map.no")
@@ -218,40 +219,83 @@ class Session(FirmScreens):
             return self.t("map.taken"), WHITE, RED
         if parcel["drilled"]:
             return self.t("map.dry"), DGREY, BLACK
-        return mark or "$%dk" % (parcel["price"] // 1000), BLACK, BROWN
+        return mark or "%dk" % (parcel["price"] // 1000), WHITE, BLACK
+
+    def free_in(self, region):
+        return sum(1 for p in self.world["parcels"][region[2]:region[2] + region[3]]
+                   if not p["owner"] and not p["drilled"])
 
     def land(self):
+        """Weltkarte: Land waehlen."""
+        while True:
+            self.refresh()
+            rows = []
+            for n, region in enumerate(e.REGIONS):
+                locked = region[4] > self.player["stage"]
+                text = "%d %-10s %s" % (n + 1, self.t("region." + region[0]),
+                                        self.t("world.locked", stage=region[4]) if locked
+                                        else self.t("world.free", free=self.free_in(region), total=region[3]))
+                rows.append((n, text, DGREY if locked else WHITE))
+            self.picture("welt", self.t("world.head"), self.t("menu.world"), [])
+            self.term.write("".join(at(2 + 39 * (n % 2), 19 + n // 2, fit(text, 37), fg) for n, text, fg in rows))
+            key = self.choice("123456q")
+            if key == "q" or self.region_map(e.REGIONS[int(key) - 1]):
+                return
+
+    def spot(self, region, index):
+        """Spalte, Zeile und Breite einer Parzelle auf der Landkarte."""
+        cols = len(region[8][0])
+        row, col = divmod(index - region[2], cols)
+        width, height = 80 // cols, 18 // len(region[8])
+        return col * width, 1 + row * height, width
+
+    def pick(self, region, typed):
+        """Eingabe wie C4 oder S2 in einen Parzellenindex uebersetzen, sonst None."""
+        if region[0] == "nordsee":
+            return region[2] + int(typed[1]) - 1 if len(typed) == 2 and typed[0] == "s" and typed[1] in "12345678" else None
+        if len(typed) == 2 and typed[0] in "abcdefgh" and typed[1] in "123456":
+            return region[2] + (int(typed[1]) - 1) * e.COLS + "abcdefgh".index(typed[0])
+        return None
+
+    def region_map(self, region):
+        """True: zurueck ins Buero (die Bohrung wurde gezeigt), sonst zur Weltkarte."""
         selected = None
         while True:
             self.refresh()
-            rows = [(6 + col * 9, 2, "    %s" % "ABCDEFGH"[col], GREY, BLACK) for col in range(e.COLS)]
-            for index in range(len(self.world["parcels"])):
-                x, y = 6 + index % e.COLS * 9, 3 + index // e.COLS * 2
+            self.picture("land_" + region[0], self.head(), "", [])
+            out = []
+            for index in range(region[2], region[2] + region[3]):
+                x, y, width = self.spot(region, index)
                 text, fg, bg = self.cell(index)
+                name = e.parcel_name(index).split()[-1]
                 if index == selected:
                     fg, bg = BLACK, CYAN
-                rows.append((x, y, fit(text, 8, "center"), fg, bg))
-                if index % e.COLS == 0:
-                    rows.append((2, y, str(index // e.COLS + 1) if index < e.LAND else "S", GREY, BLACK))
-            rows.append((2, 16, self.t("map.legend"), GREY, BLACK))
+                out.append(at(x + 1, y, ("%s %s" % (name, text))[:width - 1], fg, bg))
+            name = self.t("region." + region[0])
             if selected is None:
-                self.table(self.head(), self.t("menu.back"), rows)
+                locked = region[4] > self.player["stage"]
+                out.append(at(2, 19, fit("%s: %s" % (name, self.t("region.%s.text" % region[0])), 76), WHITE, BLACK))
+                out.append(at(2, 20, fit(self.t("world.locked", stage=region[4]) if locked else self.t("map.legend"), 76),
+                              LCYAN, BLACK))
+                out.append(at(1, 23, fit(self.t("menu.region"), 78, "center"), WHITE, BLACK))
             else:
                 parcel, survey = self.world["parcels"][selected], self.player["surveys"].get(str(selected))
-                info = self.t("map.info", name=e.parcel_name(selected), price=self.money(parcel["price"]))
+                info = self.t("map.info", name="%s %s" % (name, e.parcel_name(selected).split()[-1]),
+                              price=self.money(parcel["price"]), terrain=self.t("terrain." + e.terrain_of(selected)),
+                              cost=self.money(e.drill_cost(selected)))
                 report = self.t("map.nosurvey")
                 if survey:
                     report = self.t("survey." + survey["kind"] + (".yes" if survey["oil"] else ".no"),
                                     depth=survey["depth"])
-                rows += [(2, 17, info, WHITE, BLACK), (2, 18, report, LCYAN, BLACK)]
-                self.table(self.head(), self.t("menu.parcel"), rows)
+                out += [at(2, 19, fit(info, 76), WHITE, BLACK), at(2, 20, fit(report, 76), LCYAN, BLACK),
+                        at(1, 23, fit(self.t("menu.parcel"), 78, "center"), WHITE, BLACK)]
+            self.term.write("".join(out) + "\x1b[0m")
             typed = self.line(self.t("map.ask")).lower()
             if typed == "q" or (not typed and selected is None):
-                return
-            if len(typed) == 2 and typed[0] == "s" and typed[1] in "12345678":
-                selected = e.LAND + int(typed[1]) - 1
-            elif len(typed) == 2 and typed[0] in "abcdefgh" and typed[1] in "123456":
-                selected = (int(typed[1]) - 1) * e.COLS + "abcdefgh".index(typed[0])
+                return False
+            picked = self.pick(region, typed)
+            if picked is not None:
+                selected = picked
             elif selected is None:
                 self.message = self.t("map.how")
             elif typed == "1":
@@ -260,7 +304,8 @@ class Session(FirmScreens):
                 self.act(e.survey, selected, "air" if typed == "2" else "seismic")
             elif typed == "4":
                 if self.act(e.start_drilling, selected):
-                    return self.drilling()
+                    self.drilling()
+                    return True
 
     # ------------------------------------------------ Bohrung
 
@@ -295,7 +340,7 @@ class Session(FirmScreens):
                     self.message = self.t("drill.completed")
                     return self.tanks()
                 continue
-            picture = "plattform" if rig["parcel"] >= e.LAND else "bohr_%d" % min(8, rig["depth"] * 8 // e.MAX_DEPTH)
+            picture = "plattform" if e.is_sea(rig["parcel"]) else "bohr_%d" % min(8, rig["depth"] * 8 // e.MAX_DEPTH)
             if rig["trouble"]:
                 self.picture(picture, title, self.t("menu.trouble"),
                              [(19, self.t("trouble." + rig["trouble"], depth=rig["depth"]), LRED),

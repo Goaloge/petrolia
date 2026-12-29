@@ -15,19 +15,25 @@ Der Weg zum ersten Öl:
 
 Tasten im Büro: 1-9 und 0 für die Bereiche, T Telex, H Hilfe, Q Ende
 ## Gelände und Gutachten
-Parzellen wählst du mit Buchstabe und Zahl (C4), Seeblöcke mit S1 bis S8.
+Gelände (Taste 1): erst auf der Weltkarte ein Land wählen, dann eine
+Parzelle mit Buchstabe und Zahl (C4), in der Nordsee S1 bis S8.
+
+Texas ab Start, Venezuela und Nigeria ab Stufe 2,
+Arabien, Sibirien und Nordsee ab Stufe 3.
+
+Wasser nah: Bohrbeginn billiger. Wüste, Dschungel, Tundra: teurer.
+Gebirge: tiefer und riskanter. Sumpf: viele Pannen.
+Sibirien: hoher Unterhalt je Quelle.
 
 Luftbild   $2.000   1 Aktion    liegt etwa in 2 von 3 Fällen richtig
 Seismik    $9.000   2 Aktionen  liegt fast in 9 von 10 Fällen richtig
-
-Nur die Seismik schätzt auch die Tiefe (auf etwa 100 bis 200 m genau).
-Ein Luftbild kannst du später durch eine Seismik ersetzen.
+Nur die Seismik schätzt auch die Tiefe.
 
 Kaufen kostet den Konzessionspreis und 1 Aktion.
 Lagerstätten reichen oft über mehrere Nachbarparzellen.
 Jede Parzelle kann nur einmal gebohrt werden.
 ## Material und Bohren
-Bohrbeginn: $3.000 und 1 Aktion. Du hast einen Turm.
+Bohrbeginn: etwa $3.000 (je nach Gelände) und 1 Aktion. Ein Turm.
 
 Je 100 Meter bei Tempo normal:
  1 Gestänge (kommt nach der Bohrung zurück, etwa 9 von 10)
