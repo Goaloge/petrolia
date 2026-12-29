@@ -12,7 +12,7 @@
 
 ## Download
 
-Get the zip (`petro040.zip`) or the whole repository and unpack it to, say, `/opt/petrolia`. Keep the folder `petrolia` and the file `petrolia_door.py` together.
+Get the zip (`petro041.zip`) or the whole repository and unpack it to, say, `/opt/petrolia`. Keep the folder `petrolia` and the file `petrolia_door.py` together.
 
 Quick test without a BBS:
 
