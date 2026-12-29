@@ -28,7 +28,7 @@ Oil fields often stretch over several neighbouring parcels.
 Every parcel can be drilled only once.
 ## Material and drilling
 Land (key 1): pick a country on the world map, then a block by letter
-and number (C4), in the North Sea S1 to S8.
+and number (C4) or the arrow keys, North Sea S1 to S8.
 
 Texas from the start, Venezuela and Nigeria from stage 2,
 Arabia, Siberia and the North Sea from stage 3.

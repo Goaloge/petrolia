@@ -13,7 +13,7 @@ from pathlib import Path
 from petrolia import engine as e
 from petrolia.door.dropfile import Caller
 from petrolia.door.game import ROOT, Session, help_pages
-from petrolia.door.terminal import Hangup
+from petrolia.door.terminal import Hangup, Terminal
 from petrolia.storage import Store
 
 
@@ -118,6 +118,24 @@ class Door(unittest.TestCase):
                 out = self.play(store, "x" + "1" + keys + "q" + "q", lang)
                 self.assertNotRegex(out, r"(map|world|region|terrain)\.[a-z~.]+")
             store.close()
+
+    def test_arrow_keys_move_over_the_map(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = Store(Path(folder) / "p.db", seed=5)
+            self.play(store, "x\r" + "q")
+            # erster Pfeil waehlt A1, dann B1, B2, links A2, nach oben A1 und noch einmal oben A6
+            self.play(store, list("x11") + ["RIGHT", "RIGHT", "DOWN", "LEFT", "UP", "UP"] + list("1qqq"))
+            with store.turn() as world:
+                self.assertEqual(world["parcels"][40]["owner"], "Tester")
+            store.close()
+
+    def test_terminal_reads_arrow_keys(self):
+        here, there = socket.socketpair()
+        term = Terminal(there.detach())
+        here.sendall(b"\x1b[A\x1b[B\x1bOC\x1b[D\x1b[5~x\r")
+        self.assertEqual([term.key() for _ in range(7)], ["UP", "DOWN", "RIGHT", "LEFT", "", "x", "\r"])
+        term.close()
+        here.close()
 
     def test_language_is_asked_and_remembered(self):
         with tempfile.TemporaryDirectory() as folder:

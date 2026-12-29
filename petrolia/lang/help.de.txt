@@ -16,7 +16,7 @@ Der Weg zum ersten Öl:
 Tasten im Büro: 1-9 und 0 für die Bereiche, T Telex, H Hilfe, Q Ende
 ## Gelände und Gutachten
 Gelände (Taste 1): erst auf der Weltkarte ein Land wählen, dann eine
-Parzelle mit Buchstabe und Zahl (C4), in der Nordsee S1 bis S8.
+Parzelle mit den Pfeiltasten oder als C4 (Nordsee: S1 bis S8).
 
 Texas ab Start, Venezuela und Nigeria ab Stufe 2,
 Arabien, Sibirien und Nordsee ab Stufe 3.

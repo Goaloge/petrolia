@@ -28,6 +28,10 @@ def _replace(error):
 codecs.register_error("petrolia", _replace)
 
 
+ARROWS = {lead + end: name for lead in (b"[", b"O") for end, name in
+          ((b"A", "UP"), (b"B", "DOWN"), (b"C", "RIGHT"), (b"D", "LEFT"))}
+
+
 class Hangup(Exception):
     """Verbindung weg, Leerlauf oder Zeit um."""
 
@@ -129,7 +133,7 @@ class Terminal:
         return byte
 
     def key(self):
-        """Ein Zeichen; Eingabetaste als '\\r', Ruecktaste als '\\b', Escape-Folgen als ''."""
+        """Ein Zeichen; Eingabetaste als '\\r', Ruecktaste als '\\b', Pfeile als 'UP' usw., andere Folgen als ''."""
         while True:
             left = self.deadline - time.monotonic()
             if left <= 0:
@@ -146,9 +150,13 @@ class Terminal:
                         pass
                 continue
             if byte == b"\x1b":
-                while self._byte(0.05) not in (b"", b"~") and self.pending:
-                    pass
-                return ""
+                sequence = b""
+                while len(sequence) < 8:
+                    part = self._byte(0.05)
+                    sequence += part
+                    if not part or (len(sequence) == 1 and part not in b"[O") or (len(sequence) > 1 and b"@" <= part <= b"~"):
+                        break
+                return ARROWS.get(sequence, "")
             after_cr, self.after_cr = self.after_cr, byte == b"\r"
             if byte == b"\x00" or (byte == b"\n" and after_cr):
                 continue

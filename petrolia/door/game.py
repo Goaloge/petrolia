@@ -66,9 +66,11 @@ class Session(FirmScreens):
     def money(self, value):
         return "$" + self.t.number(int(value))
 
-    def picture(self, name, title, menu, rows=()):
+    def picture(self, name, title, menu, rows=(), keep=False):
         """Bild, Kopfzeile, Textzeilen [(y, text, farbe)], Menue und die letzte Meldung."""
         out = [(self.art / (name + ".ans")).read_bytes().decode("cp437")]
+        if keep:                            # nur uebermalen, sonst flackert es beim Wandern mit den Pfeilen
+            out[0] = out[0].replace("\x1b[2J", "")
         out.append(at(4, 0, fit(title, 72, "center"), WHITE, BLACK))
         for y, text, fg in rows:
             out.append(at(2, y, fit(text, 76), fg))
@@ -96,6 +98,34 @@ class Session(FirmScreens):
             if key and key in allowed:
                 return key
 
+    def map_input(self, text, selected):
+        """Pfeil ('UP' ...), Aktionsziffer oder Q sofort, sonst eine Eingabe wie C4 mit der Eingabetaste."""
+        self.term.write(at(2, 22, " " * 76) + at(2, 22, clean(text) + " ", LGREEN))   # Zeile 21 bleibt fuer Meldungen
+        typed = ""
+        while True:
+            ch = self.term.key()
+            if ch in ("UP", "DOWN", "LEFT", "RIGHT"):
+                return ch
+            if not typed and (ch.lower() == "q" or (selected is not None and ch and ch in "1234")):
+                return ch.lower()
+            if ch == "\r":
+                return typed.strip().lower()
+            if ch == "\b" and typed:
+                typed = typed[:-1]
+                self.term.write("\b \b")
+            elif len(ch) == 1 and ch.isprintable() and len(typed) < 4:
+                typed += ch
+                self.term.write(ch)
+
+    def move(self, region, selected, arrow):
+        """Nachbarparzelle in Pfeilrichtung, am Rand geht es auf der anderen Seite weiter."""
+        if selected is None:
+            return region[2]
+        cols, rows = len(region[8][0]), len(region[8])
+        row, col = divmod(selected - region[2], cols)
+        dr, dc = {"UP": (-1, 0), "DOWN": (1, 0), "LEFT": (0, -1), "RIGHT": (0, 1)}[arrow]
+        return region[2] + (row + dr) % rows * cols + (col + dc) % cols
+
     def line(self, text, limit=16):
         self.term.write(at(2, 21, " " * 76) + at(2, 21, clean(text) + " ", LGREEN))
         typed = ""
@@ -107,7 +137,7 @@ class Session(FirmScreens):
                 if typed:
                     typed = typed[:-1]
                     self.term.write("\b \b")
-            elif ch and ch.isprintable() and len(typed) < limit:
+            elif len(ch) == 1 and ch.isprintable() and len(typed) < limit:     # Pfeile zaehlen nicht
                 typed += ch
                 self.term.write(ch)
 
@@ -259,10 +289,11 @@ class Session(FirmScreens):
 
     def region_map(self, region):
         """True: zurueck ins Buero (die Bohrung wurde gezeigt), sonst zur Weltkarte."""
-        selected = None
+        selected, drawn = None, False
         while True:
             self.refresh()
-            self.picture("land_" + region[0], self.head(), "", [])
+            self.picture("land_" + region[0], self.head(), "", [], keep=drawn)
+            drawn = True
             out = []
             sea = region[0] == "nordsee"
             for index in range(region[2], region[2] + region[3]):
@@ -301,7 +332,10 @@ class Session(FirmScreens):
                 out += [at(2, 19, fit(info, 76), WHITE, BLACK), at(2, 20, fit(report, 76), LCYAN, BLACK),
                         at(1, 23, fit(self.t("menu.parcel"), 78, "center"), WHITE, BLACK)]
             self.term.write("".join(out) + "\x1b[0m")
-            typed = self.line(self.t("map.ask")).lower()
+            typed = self.map_input(self.t("map.ask"), selected)
+            if typed in ("UP", "DOWN", "LEFT", "RIGHT"):
+                selected = self.move(region, selected, typed)
+                continue
             if typed == "q" or (not typed and selected is None):
                 return False
             picked = self.pick(region, typed)
