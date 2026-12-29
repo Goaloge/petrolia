@@ -219,7 +219,7 @@ class Session(FirmScreens):
             return self.t("map.taken"), WHITE, RED
         if parcel["drilled"]:
             return self.t("map.dry"), DGREY, BLACK
-        return mark or "%dk" % (parcel["price"] // 1000), WHITE, BLACK
+        return mark, WHITE, BLACK             # frei: kein Schild, die Landschaft bleibt sichtbar
 
     def free_in(self, region):
         return sum(1 for p in self.world["parcels"][region[2]:region[2] + region[3]]
@@ -264,13 +264,24 @@ class Session(FirmScreens):
             self.refresh()
             self.picture("land_" + region[0], self.head(), "", [])
             out = []
+            sea = region[0] == "nordsee"
             for index in range(region[2], region[2] + region[3]):
                 x, y, width = self.spot(region, index)
                 text, fg, bg = self.cell(index)
                 name = e.parcel_name(index).split()[-1]
+                row, col = divmod(index - region[2], len(region[8][0]))
+                edge = sea or row == 0 or col == 0          # Koordinaten nur am Rand (A1..H1, A2..A6)
+                label = " ".join(part for part in (name if edge or text else "", text) if part)
                 if index == selected:
-                    fg, bg = BLACK, CYAN
-                out.append(at(x + 1, y, ("%s %s" % (name, text))[:width - 1], fg, bg))
+                    height, right = 18 // len(region[8]), min(x + width, 79)
+                    line = "═" * (right - x - 1)
+                    out.append(at(x, y, "╔" + line + "╗", WHITE, BLACK))
+                    for step in range(1, height - 1):
+                        out.append(at(x, y + step, "║", WHITE, BLACK) + at(right, y + step, "║", WHITE, BLACK))
+                    out.append(at(x, y + height - 1, "╚" + line + "╝", WHITE, BLACK))
+                    label, fg, bg = " %s " % name, BLACK, CYAN
+                if label:
+                    out.append(at(x + 1, y, label[:width - 1], fg, bg))
             name = self.t("region." + region[0])
             if selected is None:
                 locked = region[4] > self.player["stage"]

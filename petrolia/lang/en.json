@@ -25,7 +25,7 @@
  "map.dry": "dry",
  "map.mine": "YOURS",
  "map.taken": "taken",
- "map.legend": "White free  Blue yours  Purple rig  Green well  Red taken",
+ "map.legend": "No tag: free  Blue yours  Purple rig  Green well  Red taken",
  "map.ask": "Block (C4, S2), number or Q:",
  "map.how": "Pick a parcel first, for example C4.",
  "map.info": "{name} · {terrain} · lease {price} · spud {cost}",

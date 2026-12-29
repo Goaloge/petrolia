@@ -27,7 +27,7 @@ python3 petrolia_door.py --local YourName
 
 ## Status
 
-Version 0.4.1. Tested with Phosphor BBS on macOS only; notes for other BBS software are untested, and balance has not yet seen a full season with real players. Play across several BBSes is planned, not built. Bug reports are welcome.
+Version 0.4.2. Tested with Phosphor BBS on macOS only; notes for other BBS software are untested, and balance has not yet seen a full season with real players. Play across several BBSes is planned, not built. Bug reports are welcome.
 
 ## Develop
 

@@ -25,7 +25,7 @@
  "map.dry": "leer",
  "map.mine": "DEIN",
  "map.taken": "fremd",
- "map.legend": "Weiß frei  Blau dein  Lila Turm  Grün Quelle  Rot fremd",
+ "map.legend": "Ohne Schild frei  Blau dein  Lila Turm  Grün Quelle  Rot fremd",
  "map.ask": "Parzelle (C4, S2), Ziffer oder Q:",
  "map.how": "Erst eine Parzelle wählen, zum Beispiel C4.",
  "map.info": "{name} · {terrain} · Konzession {price} · Bohrbeginn {cost}",
